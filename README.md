@@ -645,3 +645,71 @@ Practised timers and callbacks in `practise.js` ( `practise.html`).
 2. Click Start - the number goes down every second.
 3. Click Stop - it pauses. Click Start - it continues.
 4. After 1 second, the user's id and name appear in the Console.
+
+## Day 25 - Promises and Promise Chaining
+
+Converted callback code into Promise-based code in `practise.js`
+(opened with `practise.html`).
+
+### What I learned
+- **Promise** - an object for a value that comes later. It is pending,
+  then fulfilled (`resolve`) or rejected (`reject`).
+- **`.then` / `.catch` / `.finally`** - run code on success, on error, and
+  in both cases.
+- **Chaining** - each `.then` returns a Promise, so the next step waits for
+  the previous one. One `.catch` at the end handles an error from any step.
+
+### Examples
+- **Callback to Promise** - `getUser(id, callback)` became
+  `getUserPromise(id)`, which returns a Promise. It resolves with the user,
+  or rejects with "invalid id" when the id is 0 or less.
+- **Order chain** - `CreateOrder` → `ProceedToPayment` → `ShowOrderSummary`
+  → `updateWalletBalance`, joined with `.then`. If the cart is not valid,
+  `.catch` shows "Cart is not valid" and the later steps do not run.
+- **Promise methods** - with three Promises `p1`, `p2` and `p3`:
+  - `Promise.all` - waits for all, fails if one fails.
+  - `Promise.allSettled` - waits for all, and shows each result or error.
+  - `Promise.race` - the first one to finish wins.
+  - `Promise.any` - the first success wins. If all fail, it gives an
+    `AggregateError`.
+
+### How to test
+1. Open `practise.html` and the Console (F12).
+2. `getUserPromise(1)` prints the name. `getUserPromise(0)` prints the error.
+3. The order chain prints each step. With `ValidateCart` returning `false`,
+   only "Cart is not valid" prints.
+
+## Day 26 - Async/Await
+
+Refactored the Promise examples in `practise.js` using `async` and `await`.
+
+### What I learned
+- **`async`** - makes a function return a Promise.
+- **`await`** - waits for a Promise and gives its value. It only works
+  inside an `async` function.
+- **`try` / `catch` / `finally`** - replace `.then`, `.catch` and
+  `.finally`. A rejected Promise becomes an error in `catch`.
+- **Output order** - `await` only pauses its own function, so the rest of
+  the code keeps running. Results print when their timers finish, not in
+  the order of the code.
+
+### Examples
+- **`showUser(id)`** - `await getUserPromise(id)`, then prints the name.
+  `showUser(0)` prints the error from `catch`.
+- **`placeOrder(cart)`** - the order chain rewritten with one `await` per
+  step. `catch` prints the error with `console.error`, and `finally`
+  prints "order flow finished".
+
+### How to test
+1. Open `practise.html` and the Console (F12).
+2. `placeOrder(cart)` prints `1234`, `Payment Successful`,
+   `Payment Details`, `wallet balance` and `order flow finished`.
+3. Set `ValidateCart` to return `false` and reload. It prints
+   "Cart is not valid" (in red) and "order flow finished".
+4. `showUser(1)` prints `Nandana`. `showUser(0)` prints the error.
+
+
+> **Note:** `practise.js` (opened with `practise.html`) is my rough working
+> file for Days 23-26, with experiments and commented-out tries. The clean
+> versions for each day are in `closure.js`, `async.js` / `async.html` and
+> `promise.js`.
