@@ -713,3 +713,33 @@ Refactored the Promise examples in `practise.js` using `async` and `await`.
 > file for Days 23-26, with experiments and commented-out tries. The clean
 > versions for each day are in `closure.js`, `async.js` / `async.html` and
 > `promise.js`.
+
+## Day 27-28 - Fetch API and HTTP Methods
+
+Used JSONPlaceholder (a free fake API) in `fetch.html` / `fetch.js`.
+
+### What I did
+- **GET** - loaded all posts and showed them as a numbered list.
+- **POST** - created a new post and added it to the list.
+- **PUT** - replaced post 1 (title and body).
+- **PATCH** - changed only the title of post 2.
+
+### What I Covered
+- `fetch(url)` gets data. `response.json()` turns it into JavaScript.
+- `response.ok` must be checked, because `fetch` does not treat a 404 as an
+  error.
+- To send data, `fetch` needs `method`, `headers` and `body`. The body is
+  made with `JSON.stringify`.
+- The URL picks the post (`/posts/1`). The body has the new data.
+- PUT replaces the whole post. PATCH changes only what is sent.
+- Status codes: 200 OK, 201 Created, 404 Not Found.
+- JSONPlaceholder does not really save anything, so changes are gone after a
+  reload.
+
+### How to test
+1. Open `fetch.html`. "loading.." shows, then the posts.
+2. Post 1 shows "updated title", post 2 shows "PATCH title", and post 101 is
+   at the end.
+3. The Console shows the status of each request (201, 200, 200).
+4. Change the URL to `/postsxyz` and reload. An error message shows on the
+   page.
