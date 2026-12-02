@@ -743,3 +743,53 @@ Used JSONPlaceholder (a free fake API) in `fetch.html` / `fetch.js`.
 3. The Console shows the status of each request (201, 200, 200).
 4. Change the URL to `/postsxyz` and reload. An error message shows on the
    page.
+
+
+## Day 29 - API Error Handling and UX Patterns
+
+Built `users.html` / `users.js` / `users.css` to practise three patterns
+that make a data page feel finished: skeleton loader, empty state and retries.
+
+### What I built
+A page that loads users from JSONPlaceholder. Clicking Load shows:
+- a skeleton while waiting
+- 10 user cards (name, email, city) on success
+- "No users found" if the list is empty
+- an error message and a Retry button if the request fails
+
+### 1. Skeleton loader
+- Before the fetch, `showSkeleton()` adds 3 grey placeholder cards.
+- Each card has 3 bars sized like the real name, email and city text.
+- The shimmer is a `linear-gradient` background that is twice the bar's
+  width (`background-size: 200%`), animated with `@keyframes` to slide
+  the lighter stripe across from right to left.
+- When the data arrives, `cardContainer.textContent = ""` removes the
+  placeholders, and the real cards are added.
+
+### 2. `fetchWithRetry()`
+- Tries the request up to 3 times.
+- Between tries, `await wait(1000)` pauses 1 second (a Promise wrapping
+  `setTimeout`, so `await` can pause the async function).
+- Shows "Attempt 2 of 3..." in the status while retrying.
+- Throws immediately on 404, because asking again gives the same answer.
+  Other failures (network errors, 5xx) are worth retrying.
+- After the 3rd failure, `throw error` sends the error to `loadUser`'s
+  `catch`.
+
+### 3. Empty state
+- If the array is empty (`response.length === 0`), "No users found" is shown.
+- The request succeeded (status 200), so this is not an error.
+
+### 4. Error state and Retry button
+- On failure, the skeleton is cleared and the error message shows in
+  `#status`.
+- A Retry button is added to the page. Clicking it calls `loadUser`
+  again, which shows the skeleton and tries again.
+
+### How to test
+1. Click Load → skeleton, then 10 cards.
+2. Change the URL to `/usersxyz` → error straight away, no retries.
+3. Change the URL to `jsonplaceholder.invalid/users` → "Attempt 2 of 3...",
+   "Attempt 3 of 3...", then error and Retry button.
+4. Click Retry → skeleton, then cards.
+5. Change the URL to `/users?username=nobody` → "No users found".
