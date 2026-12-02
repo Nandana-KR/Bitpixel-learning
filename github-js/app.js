@@ -1,0 +1,49 @@
+const search = document.getElementById("searchBtn")
+  .addEventListener("click", searchUser)
+
+async function searchUser() {
+  const username = document.getElementById("username").value;
+  document.getElementById("result").textContent = "";
+  document.getElementById("status").textContent = "";
+
+  try {
+    const response = await fetch("https://api.github.com/users/" + username);
+    if (!response.ok) {
+      throw new Error("Cannot find user", response.status);
+    }
+    const data = await response.json();
+    showUser(data);
+  }
+  catch (error) {
+    document.getElementById("status").textContent = error.message;
+
+    console.error(error.message);
+  }
+}
+function showUser(user) {
+  const div = document.createElement("div")
+  div.classList.add("profile")
+  const img = document.createElement("img")
+  img.classList.add("profile__avatar")
+  img.src = user.avatar_url;
+  img.alt = user.name + "'s avatar";
+
+  const name = document.createElement("h2")
+  name.classList.add("profile__name")
+  name.textContent = user.name;
+  const bio = document.createElement("p")
+  bio.classList.add("profile__bio")
+  bio.textContent = user.bio || "No bio";
+  const followers = document.createElement("p")
+  followers.classList.add("profile__stat")
+  followers.textContent = "Followers: " + user.followers;
+  const repos = document.createElement("p")
+  repos.classList.add("profile__stat")
+  repos.textContent = "Repos: " + user.public_repos;
+  const location = document.createElement("p")
+  location.classList.add("profile__location")
+  location.textContent = "Location: " + (user.location || "Not specified");
+  div.append(img, name, bio, followers, repos, location);
+  document.getElementById("result").append(div);
+
+}
