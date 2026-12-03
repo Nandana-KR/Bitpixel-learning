@@ -793,3 +793,58 @@ A page that loads users from JSONPlaceholder. Clicking Load shows:
    "Attempt 3 of 3...", then error and Retry button.
 4. Click Retry → skeleton, then cards.
 5. Change the URL to `/users?username=nobody` → "No users found".
+
+
+
+## Day 30 - Mini Project: GitHub User Search App
+
+**Live URL:** https://nandana-kr.github.io/Bitpixel-learning/github-js/
+
+A page that searches for a GitHub user by username and shows their profile.
+
+### Features
+- Search any GitHub username
+- Profile card with photo, name, bio, followers, repository count and location
+- Fallbacks for missing details (username if there is no name, "No bio",
+  "Not specified" for location)
+- Last 5 successful searches saved with `localStorage`, shown as buttons
+- Message for empty input and for a failed search
+- Responsive layout
+
+### Files
+- `github-js/index.html` - page structure
+- `github-js/style.css` - styling
+- `github-js/app.js` - fetch, display and search history
+
+### How it works
+1. The input is trimmed. If it is empty, a message is shown and no request
+   is made.
+2. `searchUser()` calls `https://api.github.com/users/<username>` with
+   `fetch` and `async`/`await`.
+3. If `response.ok` is false, an error is thrown and the message is shown
+   in `catch`.
+4. `showUser()` builds the profile card with `createElement` and
+   `textContent`.
+5. `saveSearch()` moves the username to the front of the list, removes
+   duplicates, keeps 5 and stores it with `JSON.stringify`.
+6. `renderHistory()` reads the list and creates one button for each name.
+   Clicking a button searches that user again.
+
+### Styling
+- CSS custom properties in `:root` for colors, spacing and fonts
+- BEM class names such as `profile__avatar`
+- Flexbox with `flex-wrap` so the search bar and buttons fit small screens
+- Visible focus outline for keyboard users
+- `#status:empty` hides the message box when there is no message
+
+### Deployment
+Deployed with GitHub Pages from the `main` branch (set up on Day 7).
+Merging into `main` updates the live site.
+
+### How to test
+1. Search `sindresorhus` - the profile card appears.
+2. Search `test` - the username is shown as the heading.
+3. Click Search with an empty box - "Please enter a username".
+4. Search a username that does not exist - "Cannot find user".
+5. Refresh the page - recent searches are still there.
+6. Click a recent search button - that profile loads again.
