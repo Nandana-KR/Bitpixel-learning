@@ -10,10 +10,15 @@
 
 <body>
   <h1>Github Search</h1>
-  <label for="username">Enter Github Username</label>
-  <input type="text" id="username" placeholder="Enter Name">
-  <button id="searchBtn">Search</button>
+  <div class="search">
+    <label for="username">Enter Github Username</label>
+    <input type="text" id="username" placeholder="Enter username" class="search__input">
+    <button id="searchBtn" class="search__button">Search</button>
+  </div>
+  <h3>Recent Search</h3>
+  <div id="recent">
 
+  </div>
   <main>
     <p id="status"></p>
     <div id="result"></div>
