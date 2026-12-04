@@ -45,24 +45,73 @@ getHistory().forEach(name=>{
 })
 }
 renderHistory()
+
+
+function showSkeleton() {
+  const card = document.createElement("div");
+  card.classList.add("profile");
+
+  const avatar = document.createElement("div");
+  avatar.classList.add("skeleton-line", "skeleton-avatar");
+
+  const name = document.createElement("div");
+  name.classList.add("skeleton-line", "skeleton-name");
+
+  const bio = document.createElement("div");
+  bio.classList.add("skeleton-line", "skeleton-bio");
+
+  card.append(avatar, name, bio);
+  document.getElementById("result").append(card);
+}
+
+
+
 async function searchUser(username) {
+  const searchButton = document.getElementById("searchBtn");
+  searchButton.disabled = true;
+
   document.getElementById("result").textContent = "";
   document.getElementById("status").textContent = "";
   
   try {
+    showSkeleton();
     const response = await fetch("https://api.github.com/users/" + username);
     if (!response.ok) {
-      throw new Error("Cannot find user", response.status);
+      let message;
+
+      if (response.status === 404) {
+        message = "User not found";
+      } else if (response.status === 403 || response.status === 429) {
+        message = "Too many requests, try again later";
+      } else {
+        message = "Something went wrong";
+      }
+
+      const err = new Error(message);
+      err.status = response.status;
+      throw err;
     }
     const data = await response.json();
+    document.getElementById("result").textContent = ""; 
     showUser(data);
     saveSearch(data.login);
     renderHistory();
   }
   catch (error) {
+    document.getElementById("result").textContent = "";  
     document.getElementById("status").textContent = error.message;
 
+    if (error.status !== 404 && error.status !== 403 && error.status !== 429) {
+      const retryBtn = document.createElement("button");
+      retryBtn.textContent = "Retry";
+      retryBtn.classList.add("search__button");
+      retryBtn.addEventListener("click", () => searchUser(username));
+      document.getElementById("result").append(retryBtn);
+    }
+
     console.error(error.message);
+  }finally{
+    searchButton.disabled = false;
   }
 }
 function showUser(user) {
@@ -75,7 +124,6 @@ function showUser(user) {
   img.src = user.avatar_url;
   img.alt =displayName + "'s avatar";
   
-
   const name = document.createElement("h2")
   name.classList.add("profile__name")
   name.textContent=displayName;
