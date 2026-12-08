@@ -838,7 +838,7 @@ A page that searches for a GitHub user by username and shows their profile.
 
 ### Error handling
 | Case | Message | Retry button |
-|---|---|---|
+
 | 404 | User not found | No |
 | 403 or 429 | Too many requests, try again later | No |
 | Other server errors | Something went wrong | Yes |
@@ -867,3 +867,26 @@ Merging into `main` updates the live site.
    button is disabled.
 8. Refresh the page - recent searches are still there.
 
+## Day 31 - TypeScript Fundamentals
+
+### TypeScript setup
+
+```powershell
+npm init -y
+npm install -D typescript
+npx tsc --init
+```
+
+### What I did
+
+- Configured TypeScript and compiled `app.ts` to JavaScript.
+- Practised typing variables, arrays and objects.
+- Added parameter and return types to functions for greetings, addition, uppercase conversion, summing prices and checking even numbers.
+- Tried passing a string to a function that expects a number and read the compiler error.
+
+### What I learned
+
+- TypeScript checks function arguments and return values before the code runs.
+- `number[]` describes an array of numbers, and `boolean[]` describes an array of `true` or `false` values.
+- `?` marks a property or parameter as optional, such as a user's `role` or the `age` parameter in `greet()`.
+- `noEmitOnError` stops TypeScript from writing new JavaScript when compilation reports an error.
