@@ -808,7 +808,10 @@ A page that searches for a GitHub user by username and shows their profile.
 - Fallbacks for missing details (username if there is no name, "No bio",
   "Not specified" for location)
 - Last 5 successful searches saved with `localStorage`, shown as buttons
-- Message for empty input and for a failed search
+- Skeleton loader while the request is running
+- Search button disabled while loading
+- Different error messages for "user not found", rate limit and other failures
+- Retry button for failures where trying again can help
 - Responsive layout
 
 ### Files
@@ -819,21 +822,33 @@ A page that searches for a GitHub user by username and shows their profile.
 ### How it works
 1. The input is trimmed. If it is empty, a message is shown and no request
    is made.
-2. `searchUser()` calls `https://api.github.com/users/<username>` with
-   `fetch` and `async`/`await`.
-3. If `response.ok` is false, an error is thrown and the message is shown
-   in `catch`.
-4. `showUser()` builds the profile card with `createElement` and
-   `textContent`.
-5. `saveSearch()` moves the username to the front of the list, removes
+2. `searchUser()` disables the Search button and `showSkeleton()` adds
+   placeholder boxes.
+3. It calls `https://api.github.com/users/<username>` with `fetch` and
+   `async`/`await`.
+4. If `response.ok` is false, a message is chosen from the status code and
+   the status is attached to the thrown error.
+5. On success, `showUser()` builds the profile card with `createElement`
+   and `textContent`.
+6. `saveSearch()` moves the username to the front of the list, removes
    duplicates, keeps 5 and stores it with `JSON.stringify`.
-6. `renderHistory()` reads the list and creates one button for each name.
-   Clicking a button searches that user again.
+7. `renderHistory()` creates one button for each saved name. Clicking a
+   button searches that user again.
+8. `finally` enables the Search button after success or failure.
+
+### Error handling
+| Case | Message | Retry button |
+|---|---|---|
+| 404 | User not found | No |
+| 403 or 429 | Too many requests, try again later | No |
+| Other server errors | Something went wrong | Yes |
+| Network failure | Browser's error message | Yes |
 
 ### Styling
 - CSS custom properties in `:root` for colors, spacing and fonts
 - BEM class names such as `profile__avatar`
 - Flexbox with `flex-wrap` so the search bar and buttons fit small screens
+- Shimmer animation for the skeleton using `@keyframes`
 - Visible focus outline for keyboard users
 - `#status:empty` hides the message box when there is no message
 
@@ -845,6 +860,10 @@ Merging into `main` updates the live site.
 1. Search `sindresorhus` - the profile card appears.
 2. Search `test` - the username is shown as the heading.
 3. Click Search with an empty box - "Please enter a username".
-4. Search a username that does not exist - "Cannot find user".
-5. Refresh the page - recent searches are still there.
-6. Click a recent search button - that profile loads again.
+4. Search a username that does not exist - "User not found", no Retry.
+5. Set the network to Offline and search - error and Retry button.
+6. Go back online and click Retry - the profile card appears.
+7. Set the network to Slow 4G and search - skeleton shows and the Search
+   button is disabled.
+8. Refresh the page - recent searches are still there.
+
