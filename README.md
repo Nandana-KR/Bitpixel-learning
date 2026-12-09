@@ -890,3 +890,21 @@ npx tsc --init
 - `number[]` describes an array of numbers, and `boolean[]` describes an array of `true` or `false` values.
 - `?` marks a property or parameter as optional, such as a user's `role` or the `age` parameter in `greet()`.
 - `noEmitOnError` stops TypeScript from writing new JavaScript when compilation reports an error.
+
+
+
+## Day 32 - Interfaces, Types, Enums and Generics
+
+### What I did
+
+- Defined `Product` and `Supplier` interfaces with `readonly` IDs.
+- Used `extends` to add a discount field to `Product` and `&` to combine `UserProfile` with a role.
+- Defined a `MembershipStatus` enum with active, pending and expired statuses.
+- Wrote generic functions to find products and suppliers by ID or name.
+
+### What I covered
+
+- `readonly` prevents a property from being reassigned.
+- A generic function can work with both products and suppliers. A constraint can require a field such as `id` or `name`.
+- `SearchResult<T>` uses the same format for both searches, with a list of matches and a count.
+- `keyof` gives the valid property names of a type, such as `name` and `price` for `Product`.

@@ -109,19 +109,175 @@ let AdminDetail:Details={
 
 //Type
 
-type Contents={
-  name:string;
-  age:number|string;
-  salary:number;
-  getName?:()=>void;
-}
+//type Contents={
+//  name:string;
+//  age:number|string;
+//  salary:number;
+//  getName?:()=>void;
+//}
 
-let userContent:Contents={
-  name:"Nandana",
-  age:"20",
-  salary:100,
-  getName(){
-    console.log(this.name)
-  }
+//let userContent:Contents={
+//  name:"Nandana",
+//  age:"20",
+//  salary:100,
+//  getName(){
+//    console.log(this.name)
+//  }
+//};
+
+type UserProfile={
+  name:string;
+  age:number;
 };
 
+type AdminProfile=UserProfile&{
+  role:string;
+}
+
+const userProfile:UserProfile={
+  name:"Nandana",
+  age:20,
+};
+const adminProfile:AdminProfile={
+  name:"Nandana",
+  age:20,
+  role:"Admin",
+};
+function getDetails<T>(details:T):T{
+  return details;
+}
+const userValue=getDetails(userProfile);
+const adminValue=getDetails(adminProfile);
+
+
+
+
+interface Product{
+readonly id:number;
+  name:string;
+  price:number;
+  quantity:number;
+  category?:string;
+}
+
+interface Supplier{
+readonly id:number;
+  name:string;
+  email:string;
+}
+
+const items:Product[]=[{
+  id:101,
+  name:"shoe",
+  price:1500,
+  quantity:1,
+  category:"footwears"
+},
+{
+  id:102,
+  name:"shirt",
+  price:1800,
+  quantity:1,
+}]
+
+const agent:Supplier[]=[{
+  id:1,
+  name:"Anu",
+  email:"abc@gmail.com"
+},
+{
+  id:2,
+  name:"Binu",
+  email:"xyz@gmail.com"
+}]
+
+
+function findById<T extends {id:number}>(
+  list:T[],
+  id:number)
+  :T|undefined{
+   return list.find((item)=>item.id===id);
+}
+const pId=findById(items,102);
+console.log(pId);
+const AId=findById(agent,2);
+console.log(AId);
+
+interface DiscountedProduct extends Product{
+  discountPercentage:number;
+}
+
+function getFinalPrice<T extends{price:number}>(
+  product:T,
+  discountPercentage:number
+):number{
+  const discountAmount = product.price * (discountPercentage / 100);
+  return product.price - discountAmount;
+}
+if(pId){
+  console.log(getFinalPrice(pId,20));
+}
+
+function printProductDetail<T extends Product,U extends keyof T>(Product:T,key:U){
+  return Product[key];
+}
+if(pId){
+  console.log(printProductDetail(pId,"name"));
+}
+
+
+
+enum MembershipStatus {
+  Active = "ACTIVE",
+  Pending = "PENDING",
+  Expired = "EXPIRED"
+}
+
+interface Member {
+  id: number;
+  name: string;
+  status: MembershipStatus;
+}
+
+function updateStatus(status: MembershipStatus): void {
+  console.log(status);
+}
+
+const member: Member = {
+  id: 101,
+  name: "Nandana",
+  status: MembershipStatus.Active
+};
+
+updateStatus(member.status);
+
+interface SearchResult<T>{
+  matches:T[];
+  total:number;
+}
+
+const productResult:SearchResult<Product>={
+  matches:items,
+  total:items.length,
+}
+
+const supplierResult:SearchResult<Supplier>={
+  matches:agent,
+  total:agent.length,
+}
+
+function searchByName<T extends {name:string}>(
+  result:T[],
+  searchWord:string,
+):SearchResult<T>{
+const query=searchWord.toLowerCase();
+const matches=result.filter((item)=>
+item.name.toLowerCase().includes(query)
+);
+return{
+  matches,
+  total:matches.length,
+};
+}
+console.log(searchByName(items, "SHOE"));
+console.log(searchByName(agent, "Binu"));
