@@ -908,3 +908,24 @@ npx tsc --init
 - A generic function can work with both products and suppliers. A constraint can require a field such as `id` or `name`.
 - `SearchResult<T>` uses the same format for both searches, with a list of matches and a count.
 - `keyof` gives the valid property names of a type, such as `name` and `price` for `Product`.
+
+## Day 33 - TypeScript Modules and Structure
+
+Refactored the product and supplier examples in `typescript-day31/`
+into reusable modules.
+
+### Files
+
+- `models.ts` - defines the types for products, suppliers and search results.
+- `sampleData.ts` - stores the sample products and suppliers.
+- `helpers.ts` - finds a product or supplier by ID.
+- `search.ts` - searches by name and returns the matches and their count.
+- `pricing.ts` - calculates the price after a discount.
+- `app.ts` - imports the modules and runs the examples.
+- `package.json` - sets the folder to use ES modules.
+
+### Imports and exports
+
+Used `export default` and `import` to share functions and data between
+files. Used `import type` to share interfaces.
+

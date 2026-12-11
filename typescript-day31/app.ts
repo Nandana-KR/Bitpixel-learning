@@ -1,3 +1,14 @@
+import type {
+  Product,
+  Supplier,
+  SearchResult
+} from "./models.js";
+
+import searchByName from "./search.js";
+import findById from "./helpers.js";
+import sampleData from "./sampleData.js";
+import getFinalPrice from "./pricing.js";
+const { items, agent } = sampleData;
 const price:number=10; 
 console.log(price);
 
@@ -151,69 +162,18 @@ const adminValue=getDetails(adminProfile);
 
 
 
-
-interface Product{
-readonly id:number;
-  name:string;
-  price:number;
-  quantity:number;
-  category?:string;
-}
-
-interface Supplier{
-readonly id:number;
-  name:string;
-  email:string;
-}
-
-const items:Product[]=[{
-  id:101,
-  name:"shoe",
-  price:1500,
-  quantity:1,
-  category:"footwears"
-},
-{
-  id:102,
-  name:"shirt",
-  price:1800,
-  quantity:1,
-}]
-
-const agent:Supplier[]=[{
-  id:1,
-  name:"Anu",
-  email:"abc@gmail.com"
-},
-{
-  id:2,
-  name:"Binu",
-  email:"xyz@gmail.com"
-}]
-
-
-function findById<T extends {id:number}>(
-  list:T[],
-  id:number)
-  :T|undefined{
-   return list.find((item)=>item.id===id);
-}
 const pId=findById(items,102);
 console.log(pId);
 const AId=findById(agent,2);
 console.log(AId);
 
+console.log(searchByName(items, "SHOE"));
+console.log(searchByName(agent, "Binu"));
 interface DiscountedProduct extends Product{
   discountPercentage:number;
 }
 
-function getFinalPrice<T extends{price:number}>(
-  product:T,
-  discountPercentage:number
-):number{
-  const discountAmount = product.price * (discountPercentage / 100);
-  return product.price - discountAmount;
-}
+
 if(pId){
   console.log(getFinalPrice(pId,20));
 }
@@ -251,10 +211,7 @@ const member: Member = {
 
 updateStatus(member.status);
 
-interface SearchResult<T>{
-  matches:T[];
-  total:number;
-}
+
 
 const productResult:SearchResult<Product>={
   matches:items,
@@ -266,18 +223,3 @@ const supplierResult:SearchResult<Supplier>={
   total:agent.length,
 }
 
-function searchByName<T extends {name:string}>(
-  result:T[],
-  searchWord:string,
-):SearchResult<T>{
-const query=searchWord.toLowerCase();
-const matches=result.filter((item)=>
-item.name.toLowerCase().includes(query)
-);
-return{
-  matches,
-  total:matches.length,
-};
-}
-console.log(searchByName(items, "SHOE"));
-console.log(searchByName(agent, "Binu"));
