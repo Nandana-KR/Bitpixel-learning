@@ -929,3 +929,31 @@ into reusable modules.
 Used `export default` and `import` to share functions and data between
 files. Used `import type` to share interfaces.
 
+## Day 34 - Union Types, Guards and Utility Types
+
+Practised type narrowing and utility types with checkout examples in
+`type-narrowing-ts/app.ts`.
+
+### Union types and guards
+
+- **Orders** - combined delivery and pickup into an `Order` union.
+  Checking `method` determines whether to show the delivery address
+  or the pickup store.
+- **Coupons** - used `typeof` and `in` to check discount inputs, equality
+  checks to handle missing or expired coupons, and a truthiness check
+  to handle a blank coupon code.
+- **Payments** - used `instanceof` to tell card and cash payments apart
+  and print the matching receipt message.
+
+### Utility types
+
+- **Partial** - makes fields optional. A coupon update can include just
+  the new discount percentage.
+- **Pick** - keeps selected fields. The receipt uses the coupon code
+  and discount.
+- **Omit** - leaves out selected fields. The coupon status summary
+  leaves out the code and discount.
+- **Record** - defines what type of value each key stores. The discount
+  lookup uses coupon codes as keys and percentages as values.
+- **Required** - makes optional fields mandatory. The shipping label
+  function requires a delivery order with a postal code.
