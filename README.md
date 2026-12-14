@@ -957,3 +957,42 @@ Practised type narrowing and utility types with checkout examples in
   lookup uses coupon codes as keys and percentages as values.
 - **Required** - makes optional fields mandatory. The shipping label
   function requires a delivery order with a postal code.
+
+  ## Day 35 - Mini Project: TypeScript Notes App
+
+**Live URL:** https://nandana-kr.github.io/Bitpixel-learning/notes-app/
+
+Built a browser-based notes app in `notes-app/`. Users can add, edit
+and delete notes. The app saves changes in `localStorage` and restores
+the notes after a refresh.
+
+### Files
+
+- `index.html` - contains the writing area and notes list.
+- `style.css` - adds spacing, note numbers and a responsive layout.
+- `app.ts` - handles button clicks and displays new and restored notes.
+- `notes.ts` - creates, updates and deletes notes by ID.
+- `storage.ts` - saves and loads notes using `localStorage`.
+
+
+### What I covered
+
+- Used a `Note` interface to give each note an ID and text.
+- Split the app into TypeScript modules for the page, note logic and storage.
+- Used `map()` to update a note and `filter()` to delete a note by ID.
+- Reused `displayNote()` to show both new notes and notes restored after a refresh.
+- Used `localStorage` to keep changes after a refresh.
+- Set the next note ID using the highest saved ID so new notes get unique IDs.
+
+### How to test
+
+1. Add two different notes. Both should appear in the list.
+2. Edit the second note and click **Save**. Its text should change, and
+   the list should still contain two notes.
+3. Refresh the page. Both notes should reappear with the edited text saved.
+4. Add a new note after refreshing, then delete it. The first two notes
+   should stay in the list, and the deleted note should stay gone after
+   another refresh.
+5. Try adding a blank note or one with only spaces. Nothing should be added.
+6. At a phone width, add a long note. The text should wrap without
+   sideways scrolling, and both buttons should remain usable.
