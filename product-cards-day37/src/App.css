@@ -1,0 +1,19 @@
+.product-image {
+  width: 200px;
+  height: 150px;
+  object-fit: contain;
+}
+
+
+.products-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  padding: 15px;
+  width: 220px;
+}
