@@ -998,7 +998,7 @@ the notes after a refresh.
    sideways scrolling, and both buttons should remain usable.
 
 
-   # Day 37 – Product Cards with React and TypeScript
+# Day 36-37 – Product Cards with React and TypeScript
 
 A product catalog that displays a laptop, a desktop, and headphones. Each card shows the product image, title, brand, and price in rupees.
 
@@ -1019,3 +1019,14 @@ cd product-cards-day37
 npm install
 npm run dev
 ```
+
+# Day 38 – React Counter Dashboard
+
+A React and TypeScript dashboard with two independent counters. Each counter has increment, decrement, and reset buttons. Each card displays the value of its matching counter.
+
+## What I practiced
+
+- Using `useState` to manage two separate counter values.
+- Lifting state into `App` so each `Counter` and its matching `Card` can share a value.
+- Reusing the same `Counter` component with a different value and setter.
+- Practicing prop drilling by passing `count` from `App` through `Card` to `InnerCard`.
