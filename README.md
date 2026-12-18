@@ -1030,3 +1030,48 @@ A React and TypeScript dashboard with two independent counters. Each counter has
 - Lifting state into `App` so each `Counter` and its matching `Card` can share a value.
 - Reusing the same `Counter` component with a different value and setter.
 - Practicing prop drilling by passing `count` from `App` through `Card` to `InnerCard`.
+
+# Counter Dashboard using Context API
+
+A React and TypeScript project demonstrating shared state management using the Context API.
+
+## Features
+
+- Two independent counters
+- Increment, decrement and reset operations
+- Real-time count updates in nested components
+- Shared state using Context API
+
+## Concepts Learned
+
+- createContext
+- Context Provider
+- useContext
+- Managing independent state with multiple providers
+- Avoiding prop drilling
+
+
+# Day-39 Student Registration Form
+
+A React and TypeScript application demonstrating event handling, controlled inputs and form validation.
+
+## Features
+
+- Name, email and phone number inputs
+- Gender selection using radio buttons
+- Course selection using a dropdown
+- Custom form validation
+- Conditional error messages
+- Registration success message
+- Automatic form reset
+
+## Concepts Learned
+
+- React event handling
+- onChange and onSubmit
+- Controlled components
+- useState
+- event.preventDefault()
+- Regular expressions for validation
+- Conditional rendering
+
